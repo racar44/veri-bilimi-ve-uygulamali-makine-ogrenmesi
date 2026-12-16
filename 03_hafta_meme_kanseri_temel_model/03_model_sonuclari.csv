@@ -1,0 +1,4 @@
+Model,Accuracy,Precision (Kotu Huylu),Recall (Kotu Huylu),F1-Score (Kotu Huylu)
+KNN (k=5),0.9561,0.9512,0.9286,0.9398
+Naive Bayes (GaussianNB),0.9298,0.9048,0.9048,0.9048
+Karar Agaci (Decision Tree),0.9123,0.8478,0.9286,0.8864
