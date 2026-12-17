@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meme Kanseri Teşhis Destek Paneli</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #9d174d;
+      --accent-soft: #fdf2f8;
+      --accent-border: #fbcfe8;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ribbon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+    }
+
+    .awareness-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .awareness-banner strong {
+      color: var(--accent);
+      font-size: 0.96rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .awareness-banner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-sample-bad {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-sample-bad:hover { background: #fee2e2; }
+
+    .btn-sample-good {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+    .btn-sample-good:hover { background: #d1fae5; }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #e2e8f0; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.96rem;
+      margin-top: 18px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-note {
+      display: none;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #99f6e4;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .field label span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .result-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+
+    .result-box {
+      display: none;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .result-box.benign {
+      background: var(--success-soft);
+      border-color: #a7f3d0;
+    }
+
+    .result-box.malignant {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    .result-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .result-heading {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 4px 0 14px;
+    }
+
+    .result-box.benign .result-heading { color: var(--success); }
+    .result-box.malignant .result-heading { color: var(--danger); }
+
+    .prob-row { margin-top: 12px; }
+
+    .prob-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: rgba(15, 23, 42, 0.09);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bar-bad { background: var(--danger); }
+    .bar-good { background: var(--success); }
+
+    .truth-pill {
+      margin-top: 16px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .disclaimer {
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px 12px 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-meta {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+
+    .footer-meta a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-meta a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 920px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .layout { grid-template-columns: 1fr; }
+      .result-sticky { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .inputs-grid { grid-template-columns: 1fr; }
+      .tabs { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="ribbon-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 13.5C14.8 10.2 16 7.8 16 5.8C16 3.7 14.3 2 12 2C9.7 2 8 3.7 8 5.8C8 7.8 9.2 10.2 12 13.5ZM12 13.5L7.5 21M12 13.5L16.5 21"
+                  stroke="#9d174d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Meme Kanseri Teşhis Destek Paneli</h1>
+          <p>Hücre Çekirdeği Biyopsi Analiz Arayüzü</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="awareness-banner">
+      <strong>Erken Farkındalık Hayat Kurtarır</strong>
+      <p>Meme sağlığı cinsiyetten bağımsız olarak herkesi ilgilendirir. Belirtileri ertelememek ve düzenli sağlık kontrollerini ihmal etmemek, erken tanıda atılabilecek en güçlü adımdır.</p>
+    </section>
+
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Aktif Model</div>
+        <div class="metric-value">Optimize KNN (k=3)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Test Doğruluğu</div>
+        <div class="metric-value">%96.49</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Kötü Huylu Recall</div>
+        <div class="metric-value">%93.0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Veri Seti</div>
+        <div class="metric-value">569 Vaka / 30 Ölçüm</div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <h2 class="card-title">Biyopsi Hücre Çekirdeği Ölçümleri</h2>
+        <p class="card-subtitle">Laboratuvar örneklerinden hazır bir test vakası yükleyebilir veya ölçümleri sekmelerden inceleyebilirsiniz.</p>
+
+        <div class="quick-bar">
+          <button type="button" class="btn btn-sample-bad" onclick="ornekYukle('kotu')">Örnek Vaka: Kötü Huylu</button>
+          <button type="button" class="btn btn-sample-good" onclick="ornekYukle('iyi')">Örnek Vaka: İyi Huylu</button>
+          <button type="button" class="btn btn-outline" onclick="ornekYukle('rastgele')">Rastgele Test Vakası</button>
+          <button type="button" class="btn btn-outline" onclick="formuTemizle()">Temizle</button>
+        </div>
+
+        <div id="statusNote" class="status-note"></div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" onclick="sekmeAc(0, this)">1. Ortalama Değerler (1–10)</button>
+          <button type="button" class="tab-btn" onclick="sekmeAc(1, this)">2. Standart Hata (11–20)</button>
+          <button type="button" class="tab-btn" onclick="sekmeAc(2, this)">3. En Yüksek Değerler (21–30)</button>
+        </div>
+
+        <form id="tahminForm" onsubmit="tahminGonder(event)">
+          <div id="panel-0" class="tab-panel active"><div class="inputs-grid" id="grid-0"></div></div>
+          <div id="panel-1" class="tab-panel"><div class="inputs-grid" id="grid-1"></div></div>
+          <div id="panel-2" class="tab-panel"><div class="inputs-grid" id="grid-2"></div></div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary">Teşhis Tahmini Oluştur</button>
+        </form>
+      </div>
+
+      <div class="result-sticky">
+        <div class="card">
+          <h2 class="card-title">Değerlendirme Sonucu</h2>
+          <p class="card-subtitle">Girilen biyopsi ölçümlerine göre hesaplanan sınıflandırma olasılıkları.</p>
+
+          <div id="emptyState" class="empty-state">
+            Henüz bir değerlendirme yapılmadı.<br />
+            Yukarıdan bir test vakası yükleyip <strong>Teşhis Tahmini Oluştur</strong> butonuna tıklayın.
+          </div>
+
+          <div id="resultBox" class="result-box">
+            <div class="result-tag">Tahmin Edilen Sınıf</div>
+            <div id="resultHeading" class="result-heading"></div>
+
+            <div class="prob-row">
+              <div class="prob-meta">
+                <span>Kötü Huylu (Malignant) Olasılığı</span>
+                <span id="probBadText">%0</span>
+              </div>
+              <div class="bar-track"><div id="probBadBar" class="bar-fill bar-bad"></div></div>
+            </div>
+
+            <div class="prob-row">
+              <div class="prob-meta">
+                <span>İyi Huylu (Benign) Olasılığı</span>
+                <span id="probGoodText">%0</span>
+              </div>
+              <div class="bar-track"><div id="probGoodBar" class="bar-fill bar-good"></div></div>
+            </div>
+
+            <div id="truthPill" class="truth-pill" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <strong>Bilgilendirme Notu:</strong> Bu uygulama, Breast Cancer Wisconsin veri seti kullanılarak akademik amaçla geliştirilmiş bir yapay zeka karar destek prototipidir. Klinik tanı veya tedavi önerisi yerine geçmez; kesin tanı için uzman hekim değerlendirmesi gereklidir.
+      <div class="footer-meta">
+        <a href="/docs" target="_blank">Geliştirici API Dokümantasyonu (/docs)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const OZELLIKLER = [
+      { tr: "Ortalama Yarıçap", en: "mean radius", g: 0 },
+      { tr: "Ortalama Doku", en: "mean texture", g: 0 },
+      { tr: "Ortalama Çevre", en: "mean perimeter", g: 0 },
+      { tr: "Ortalama Alan", en: "mean area", g: 0 },
+      { tr: "Ortalama Düzgünlük", en: "mean smoothness", g: 0 },
+      { tr: "Ortalama Yoğunluk", en: "mean compactness", g: 0 },
+      { tr: "Ortalama İçbükeylik", en: "mean concavity", g: 0 },
+      { tr: "Ortalama İçbükey Nokta", en: "mean concave points", g: 0 },
+      { tr: "Ortalama Simetri", en: "mean symmetry", g: 0 },
+      { tr: "Ortalama Fraktal Boyut", en: "mean fractal dimension", g: 0 },
+
+      { tr: "Yarıçap Hatası", en: "radius error", g: 1 },
+      { tr: "Doku Hatası", en: "texture error", g: 1 },
+      { tr: "Çevre Hatası", en: "perimeter error", g: 1 },
+      { tr: "Alan Hatası", en: "area error", g: 1 },
+      { tr: "Düzgünlük Hatası", en: "smoothness error", g: 1 },
+      { tr: "Yoğunluk Hatası", en: "compactness error", g: 1 },
+      { tr: "İçbükeylik Hatası", en: "concavity error", g: 1 },
+      { tr: "İçbükey Nokta Hatası", en: "concave points error", g: 1 },
+      { tr: "Simetri Hatası", en: "symmetry error", g: 1 },
+      { tr: "Fraktal Boyut Hatası", en: "fractal dimension error", g: 1 },
+
+      { tr: "En Büyük Yarıçap", en: "worst radius", g: 2 },
+      { tr: "En Büyük Doku", en: "worst texture", g: 2 },
+      { tr: "En Büyük Çevre", en: "worst perimeter", g: 2 },
+      { tr: "En Büyük Alan", en: "worst area", g: 2 },
+      { tr: "En Büyük Düzgünlük", en: "worst smoothness", g: 2 },
+      { tr: "En Büyük Yoğunluk", en: "worst compactness", g: 2 },
+      { tr: "En Büyük İçbükeylik", en: "worst concavity", g: 2 },
+      { tr: "En Büyük İçbükey Nokta", en: "worst concave points", g: 2 },
+      { tr: "En Büyük Simetri", en: "worst symmetry", g: 2 },
+      { tr: "En Büyük Fraktal Boyut", en: "worst fractal dimension", g: 2 }
+    ];
+
+    let aktifVakaGercekTeshis = null;
+
+    function formuOlustur() {
+      OZELLIKLER.forEach((item, i) => {
+        const grid = document.getElementById("grid-" + item.g);
+        const div = document.createElement("div");
+        div.className = "field";
+        div.innerHTML =
+          '<label for="f_' + i + '">' + (i + 1) + '. ' + item.tr + ' <span>(' + item.en + ')</span></label>' +
+          '<input type="number" step="any" id="f_' + i + '" required placeholder="0.0000" />';
+        div.querySelector("input").addEventListener("input", () => {
+          aktifVakaGercekTeshis = null;
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    function sekmeAc(index, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + index).classList.add("active");
+    }
+
+    async function ornekYukle(tip) {
+      const note = document.getElementById("statusNote");
+      try {
+        const res = await fetch("/ornek-veri?tip=" + tip);
+        const data = await res.json();
+        data.ozellikler.forEach((val, i) => {
+          document.getElementById("f_" + i).value = val;
+        });
+        aktifVakaGercekTeshis = "Vaka #" + data.vaka_no + " — Gerçek Biyopsi Etiketi: " + data.gercek_teshis;
+        note.textContent = "Test veri setinden gerçek bir vaka yüklendi (Vaka #" + data.vaka_no + "). Şimdi 'Teşhis Tahmini Oluştur' butonuna tıklayın.";
+        note.style.display = "block";
+      } catch (err) {
+        note.textContent = "Örnek veri alınamadı. Sunucunun çalıştığından emin olun.";
+        note.style.display = "block";
+      }
+    }
+
+    function formuTemizle() {
+      for (let i = 0; i < 30; i++) {
+        document.getElementById("f_" + i).value = "";
+      }
+      aktifVakaGercekTeshis = null;
+      document.getElementById("statusNote").style.display = "none";
+      document.getElementById("resultBox").style.display = "none";
+      document.getElementById("emptyState").style.display = "block";
+    }
+
+    async function tahminGonder(e) {
+      e.preventDefault();
+      const ozellikler = [];
+      for (let i = 0; i < 30; i++) {
+        const val = parseFloat(document.getElementById("f_" + i).value);
+        if (Number.isNaN(val)) {
+          alert("Lütfen tüm 30 ölçüm alanını doldurun (diğer sekmeleri kontrol edin).");
+          return;
+        }
+        ozellikler.push(val);
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Hesaplanıyor...";
+
+      try {
+        const res = await fetch("/tahmin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ozellikler })
+        });
+        const data = await res.json();
+
+        const box = document.getElementById("resultBox");
+        document.getElementById("emptyState").style.display = "none";
+        box.style.display = "block";
+        box.className = "result-box " + (data.sinif_kodu === 0 ? "malignant" : "benign");
+
+        document.getElementById("resultHeading").textContent = data.teshis;
+        const badPct = Math.round(data.kotu_huylu_olasiligi * 1000) / 10;
+        const goodPct = Math.round(data.iyi_huylu_olasiligi * 1000) / 10;
+
+        document.getElementById("probBadText").textContent = "%" + badPct;
+        document.getElementById("probGoodText").textContent = "%" + goodPct;
+        document.getElementById("probBadBar").style.width = badPct + "%";
+        document.getElementById("probGoodBar").style.width = goodPct + "%";
+
+        const truthPill = document.getElementById("truthPill");
+        if (aktifVakaGercekTeshis) {
+          truthPill.textContent = aktifVakaGercekTeshis;
+          truthPill.style.display = "block";
+        } else {
+          truthPill.style.display = "none";
+        }
+      } catch (err) {
+        alert("API isteği sırasında hata oluştu.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Teşhis Tahmini Oluştur";
+      }
+    }
+
+    formuOlustur();
+  </script>
+</body>
+</html>
